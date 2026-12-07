@@ -3,3 +3,6 @@ dist
 .env
 .DS_Store
 .next
+
+# copied from node_modules by scripts/sync-lottie-wasm.mjs
+/public/brand/dotlottie-player.wasm

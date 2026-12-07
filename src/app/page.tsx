@@ -1,63 +1,41 @@
-"use client";
+import Bento from "@/components/bento/Bento";
+import Portfolio from "@/components/Portfolio";
+import TldrView from "@/components/TldrView";
+import { profile } from "@/lib/content";
+import { getCalendar, getFoodvitaMergedPRs, getRecentPRs } from "@/lib/github";
 
-import Background from "../components/Background";
-import CustomCursor from "../components/CustomCursor";
-import Navbar from "../components/Navbar";
-import Hero from "../components/Hero";
-import Marquee from "../components/Marquee";
-import Projects from "../components/Projects";
-import Skills from "../components/Skills";
-import About from "../components/About";
-import Contact from "../components/Contact";
-import { useReveal } from "../hooks/useReveal";
-import { useSpotlight } from "../hooks/useSpotlight";
-import { useEffect } from "react";
+const NAV = [
+  { label: "Experience", href: "#experience" },
+  { label: "FoodVita", href: "#work" },
+  { label: "Toolbox", href: "#stack" },
+  { label: "Contact", href: "#contact" },
+];
 
-export default function App() {
-  const wrapperRef = useReveal<HTMLDivElement>();
-  useSpotlight();
+export default async function Home({ searchParams }: PageProps<"/">) {
+  // read on the server so a shared ?view=tldr link opens straight on the résumé
+  const initialMode = (await searchParams).view === "tldr" ? "tldr" : "explore";
+  const [calendar, mergedPRs, prs] = await Promise.all([
+    getCalendar(profile.githubUser),
+    getFoodvitaMergedPRs(profile.githubUser),
+    getRecentPRs(profile.githubUser, 3),
+  ]);
 
-  // Smooth scroll for anchor links only — replaces CSS scroll-behavior:smooth
-  // which was causing jank by forcing interpolated scroll on ALL scroll events
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      const anchor = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
-      if (!anchor) return;
-      const id = anchor.getAttribute("href");
-      if (!id || id === "#") return;
-      const el = document.querySelector(id);
-      if (el) {
-        e.preventDefault();
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
-  }, []);
+  const foodvitaPRs = mergedPRs != null ? `${mergedPRs}` : "70+";
+  const stats = [
+    { value: profile.yearsExperience, label: "years shipping software" },
+    { value: "3", label: "companies across India" },
+    calendar ? { value: calendar.total.toLocaleString("en-US"), label: "GitHub contributions / yr" } : { value: "3", label: "live products" },
+  ];
+
+  // the tile only draws the last 20 weeks; don't ship the whole year to the client
+  const recent = calendar && { total: calendar.total, weeks: calendar.weeks.slice(-20) };
 
   return (
-    <div ref={wrapperRef} className="noise relative min-h-screen">
-      <Background />
-      <CustomCursor />
-      <Navbar />
-      <main>
-        <Hero />
-        <div className="cv-section">
-          <Marquee />
-        </div>
-        <div className="cv-section">
-          <Projects />
-        </div>
-        <div className="cv-section">
-          <Skills />
-        </div>
-        <div className="cv-section">
-          <About />
-        </div>
-        <div className="cv-section">
-          <Contact />
-        </div>
-      </main>
-    </div>
+    <Portfolio
+      nav={NAV}
+      initialMode={initialMode}
+      explore={<Bento stats={stats} foodvitaPRs={foodvitaPRs} calendar={recent} prs={prs} year={new Date().getFullYear()} />}
+      tldr={<TldrView />}
+    />
   );
 }
