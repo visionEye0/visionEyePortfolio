@@ -18,7 +18,7 @@ export default function BugHunt() {
   const solved = picked !== null && LINES[picked].bug;
 
   return (
-    <Tile className="col-span-12 flex flex-col lg:col-span-5" label="Spot the XSS" index="03" dark cursor="Pick a line">
+    <Tile className="col-span-12 flex flex-col lg:col-span-4" label="Spot the XSS" index="04" dark cursor="Pick a line">
       <p className="text-[15px] leading-relaxed text-white/70">One of these lines lets an attacker run their own script. Which one?</p>
 
       <motion.ol

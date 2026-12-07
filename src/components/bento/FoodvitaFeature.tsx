@@ -71,7 +71,7 @@ export default function FoodvitaFeature({ p, prs, onOpen }: { p: Project; prs: s
   };
 
   return (
-    <Tile id="work" className="col-span-12 scroll-mt-24" label="Featured project" index="04">
+    <Tile id="work" className="col-span-12 scroll-mt-24" label="Featured project" index="03">
       <div className="grid gap-8 lg:grid-cols-[0.95fr_1.15fr] lg:gap-10">
         {/* the pitch */}
         <div className="flex flex-col">

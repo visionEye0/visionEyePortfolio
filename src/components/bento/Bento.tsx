@@ -6,10 +6,10 @@ import { projects, type Project } from "@/lib/content";
 import type { Calendar, PullRequest } from "@/lib/github";
 import { Details } from "../Projects";
 import BugHunt from "./BugHunt";
+import CareerLine from "./CareerLine";
 import CareerMap from "./CareerMap";
 import ContactTile from "./ContactTile";
 import CursorLabel from "./CursorLabel";
-import ExperienceDial from "./ExperienceDial";
 import FoodvitaFeature from "./FoodvitaFeature";
 import GithubTile from "./GithubTile";
 import IntroTile from "./IntroTile";
@@ -38,14 +38,14 @@ export default function Bento({
         <IntroTile stats={stats} />
         <CareerMap />
 
-        <ExperienceDial />
-        <BugHunt />
+        <CareerLine />
 
         <FoodvitaFeature p={foodvita} prs={foodvitaPRs} onOpen={() => setOpen(foodvita)} />
 
         {rest.map((p) => (
-          <ProjectTile key={p.id} p={p} onOpen={() => setOpen(p)} className="col-span-12 md:col-span-6" />
+          <ProjectTile key={p.id} p={p} onOpen={() => setOpen(p)} className="col-span-12 md:col-span-6 lg:col-span-4" />
         ))}
+        <BugHunt />
 
         <StackPit />
         <GithubTile calendar={calendar} prs={prs} />
