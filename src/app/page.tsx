@@ -15,7 +15,7 @@ export default async function Home() {
   const [calendar, mergedPRs, prs] = await Promise.all([
     getCalendar(profile.githubUser),
     getFoodvitaMergedPRs(profile.githubUser),
-    getRecentPRs(profile.githubUser, 6),
+    getRecentPRs(profile.githubUser, 3),
   ]);
 
   const foodvitaPRs = mergedPRs ? `${mergedPRs}` : "70+";
@@ -25,5 +25,8 @@ export default async function Home() {
     calendar ? { value: calendar.total.toLocaleString("en-US"), label: "GitHub contributions / yr" } : { value: "3", label: "live products" },
   ];
 
-  return <Portfolio nav={NAV} explore={<Bento stats={stats} foodvitaPRs={foodvitaPRs} calendar={calendar} prs={prs} />} tldr={<TldrView />} />;
+  // the tile only draws the last 20 weeks; don't ship the whole year to the client
+  const recent = calendar && { total: calendar.total, weeks: calendar.weeks.slice(-20) };
+
+  return <Portfolio nav={NAV} explore={<Bento stats={stats} foodvitaPRs={foodvitaPRs} calendar={recent} prs={prs} />} tldr={<TldrView />} />;
 }

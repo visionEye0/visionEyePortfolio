@@ -6,13 +6,6 @@ import { profile } from "@/lib/content";
 
 type Mode = "explore" | "tldr";
 
-const NAV = [
-  { label: "Experience", href: "#journey" },
-  { label: "Work", href: "#work" },
-  { label: "Stack", href: "#stack" },
-  { label: "Contact", href: "#contact" },
-];
-
 function ModeSwitch({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void }) {
   const options: { id: Mode; label: string; hint: string }[] = [
     { id: "explore", label: "Explore", hint: "The interactive tour" },
@@ -42,11 +35,11 @@ function ModeSwitch({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => voi
 export default function Portfolio({
   explore,
   tldr,
-  nav = NAV,
+  nav,
 }: {
   explore: React.ReactNode;
   tldr: React.ReactNode;
-  nav?: { label: string; href: string }[];
+  nav: { label: string; href: string }[];
 }) {
   const [mode, setMode] = useState<Mode>("explore");
   const [scrolled, setScrolled] = useState(false);

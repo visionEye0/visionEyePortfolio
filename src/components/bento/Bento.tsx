@@ -4,7 +4,7 @@ import { AnimatePresence } from "motion/react";
 import { useCallback, useState } from "react";
 import { projects, type Project } from "@/lib/content";
 import type { Calendar, PullRequest } from "@/lib/github";
-import { Details } from "../Projects";
+import { Details } from "../ProjectParts";
 import BugHunt from "./BugHunt";
 import CareerLine from "./CareerLine";
 import CareerMap from "./CareerMap";

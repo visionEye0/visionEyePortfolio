@@ -8,9 +8,8 @@ import { Tile } from "./Tile";
 const LEVEL = ["bg-ink/[0.07]", "bg-signal/30", "bg-signal/55", "bg-signal/80", "bg-signal"];
 
 export default function GithubTile({ calendar, prs }: { calendar: Calendar | null; prs: PullRequest[] }) {
-  const weeks = calendar?.weeks.slice(-20) ?? [];
+  const weeks = calendar?.weeks ?? [];
   const [hover, setHover] = useState<{ date: string; count: number } | null>(null);
-  const latest = prs.slice(0, 3);
   const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
   return (
@@ -39,9 +38,9 @@ export default function GithubTile({ calendar, prs }: { calendar: Calendar | nul
         <p className="text-muted">See my latest work on GitHub.</p>
       )}
 
-      {latest.length > 0 && (
+      {prs.length > 0 && (
         <ul className="mt-5 space-y-2 border-t border-line pt-4">
-          {latest.map((pr) => (
+          {prs.map((pr) => (
             <li key={pr.id} className="text-sm">
               <span className="flex items-center gap-2 font-mono text-[10px] text-muted uppercase">
                 <span className={pr.state === "merged" ? "text-signal" : "text-emerald-700"}>● {pr.state}</span>

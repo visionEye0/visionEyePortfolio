@@ -1,9 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/content";
+import { BrowserFrame } from "../ProjectParts";
 import { TechTile } from "../TechIcon";
 import Bonbon, { type Mood } from "./Bonbon";
 import { Tile } from "./Tile";
@@ -141,17 +141,11 @@ export default function FoodvitaFeature({ p, prs, onOpen }: { p: Project; prs: s
             <div className="grid-paper absolute inset-0 opacity-60" />
 
             {/* the site, tilted back a little */}
-            <div className="absolute top-5 left-5 w-[86%] -rotate-[2deg] overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_24px_50px_-24px_rgba(0,0,0,0.45)] sm:top-7 sm:left-7 sm:w-[78%]">
-              <div className="flex items-center gap-1.5 border-b border-line px-3 py-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
-                <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
-                <span className="h-2 w-2 rounded-full bg-[#28c840]" />
-                <span className="mx-auto font-mono text-[10px] text-muted">foodvita.app</span>
-              </div>
-              <div className="relative aspect-[16/10]">
-                <Image src={p.image} alt="FoodVita website" fill sizes="(min-width: 1024px) 520px, 90vw" className="object-cover object-top" />
-              </div>
-            </div>
+            <BrowserFrame
+              p={p}
+              sizes="(min-width: 1024px) 520px, 90vw"
+              className="absolute top-5 left-5 w-[86%] -rotate-[2deg] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.45)] sm:top-7 sm:left-7 sm:w-[78%]"
+            />
 
             {/* snack tray */}
             <div className="absolute bottom-5 left-5 z-20 sm:bottom-7 sm:left-7">

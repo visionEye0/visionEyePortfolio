@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import type { Project } from "@/lib/content";
-import { TiltCard } from "../Projects";
+import { Shot, TiltCard } from "../ProjectParts";
 import { TechTile } from "../TechIcon";
 
 /** A project card that tilts under the pointer and opens the full case study. */
@@ -24,26 +23,12 @@ export default function ProjectTile({ p, big = false, onOpen, className = "" }: 
           }}
           className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[28px] border border-line bg-card p-4 transition-shadow hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)] sm:p-5"
         >
-          <div className="grid-paper relative overflow-hidden rounded-2xl border border-line p-3 sm:p-4">
-            <div className="absolute -right-10 -bottom-14 h-44 w-44 rounded-full opacity-40 blur-3xl" style={{ background: p.accent }} />
-            <div className="relative overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_16px_36px_-18px_rgba(0,0,0,0.4)]">
-              <div className="flex items-center gap-1.5 border-b border-line px-3 py-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
-                <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
-                <span className="h-2 w-2 rounded-full bg-[#28c840]" />
-                <span className="mx-auto truncate font-mono text-[10px] text-muted">{p.links[0].href.replace(/^https:\/\/|\/$/g, "")}</span>
-              </div>
-              <div className="relative aspect-[16/10]">
-                <Image
-                  src={p.image}
-                  alt={`${p.name} website`}
-                  fill
-                  sizes={big ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 380px, 100vw"}
-                  className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
-                />
-              </div>
-            </div>
-          </div>
+          <Shot
+            p={p}
+            sizes={big ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 380px, 100vw"}
+            className="p-3 sm:p-4"
+            imageClassName="transition-transform duration-700 group-hover:scale-[1.04]"
+          />
 
           <div className="flex flex-1 flex-col px-1 pt-5 pb-1">
             <p className="flex items-center gap-2 font-mono text-[11px] tracking-wider text-muted uppercase">
