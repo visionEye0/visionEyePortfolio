@@ -5,8 +5,8 @@ import { profile } from "@/lib/content";
 import { getCalendar, getFoodvitaMergedPRs, getRecentPRs } from "@/lib/github";
 
 const NAV = [
-  { label: "FoodVita", href: "#work" },
   { label: "Experience", href: "#experience" },
+  { label: "FoodVita", href: "#work" },
   { label: "Toolbox", href: "#stack" },
   { label: "Contact", href: "#contact" },
 ];

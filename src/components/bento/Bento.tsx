@@ -38,10 +38,10 @@ export default function Bento({
         <IntroTile stats={stats} />
         <CareerMap />
 
-        <FoodvitaFeature p={foodvita} prs={foodvitaPRs} onOpen={() => setOpen(foodvita)} />
-
         <ExperienceDial />
         <BugHunt />
+
+        <FoodvitaFeature p={foodvita} prs={foodvitaPRs} onOpen={() => setOpen(foodvita)} />
 
         {rest.map((p) => (
           <ProjectTile key={p.id} p={p} onOpen={() => setOpen(p)} className="col-span-12 md:col-span-6" />

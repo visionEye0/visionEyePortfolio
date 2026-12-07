@@ -42,7 +42,7 @@ export default function ExperienceDial() {
   }, [w]);
 
   return (
-    <Tile id="experience" className="col-span-12 flex flex-col lg:col-span-7" label="Experience · drag the knob" index="03" cursor="Drag the knob">
+    <Tile id="experience" className="col-span-12 flex flex-col lg:col-span-7" label="Experience · drag the knob" index="02" cursor="Drag the knob">
       {/* the dial */}
       <div className="px-3.5 pt-8 pb-2">
         <div ref={track} className="relative h-2">
