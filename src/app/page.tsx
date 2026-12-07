@@ -5,8 +5,8 @@ import { profile } from "@/lib/content";
 import { getCalendar, getFoodvitaMergedPRs, getRecentPRs } from "@/lib/github";
 
 const NAV = [
+  { label: "FoodVita", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "Work", href: "#work" },
   { label: "Toolbox", href: "#stack" },
   { label: "Contact", href: "#contact" },
 ];
@@ -18,11 +18,12 @@ export default async function Home() {
     getRecentPRs(profile.githubUser, 6),
   ]);
 
+  const foodvitaPRs = mergedPRs ? `${mergedPRs}` : "70+";
   const stats = [
     { value: profile.yearsExperience, label: "years shipping software" },
-    { value: mergedPRs ? `${mergedPRs}` : "70+", label: "PRs merged into FoodVita" },
-    calendar ? { value: calendar.total.toLocaleString("en-US"), label: "GitHub contributions / yr" } : { value: "3", label: "companies" },
+    { value: "3", label: "companies across India" },
+    calendar ? { value: calendar.total.toLocaleString("en-US"), label: "GitHub contributions / yr" } : { value: "3", label: "live products" },
   ];
 
-  return <Portfolio nav={NAV} explore={<Bento stats={stats} calendar={calendar} prs={prs} />} tldr={<TldrView />} />;
+  return <Portfolio nav={NAV} explore={<Bento stats={stats} foodvitaPRs={foodvitaPRs} calendar={calendar} prs={prs} />} tldr={<TldrView />} />;
 }

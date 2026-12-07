@@ -154,7 +154,7 @@ export default function StackPit() {
   const built = projects.filter((p) => match(p.tech));
 
   return (
-    <Tile id="stack" className="col-span-12 lg:col-span-8" label={`The toolbox · ${IDS.length} tools`} index="06">
+    <Tile id="stack" className="col-span-12 lg:col-span-8" label={`The toolbox · ${IDS.length} tools`} index="05">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-h-[3.25rem] max-w-md" aria-live="polite">
           {sel && selected ? (

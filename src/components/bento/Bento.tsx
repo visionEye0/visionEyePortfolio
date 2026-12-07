@@ -10,6 +10,7 @@ import CareerMap from "./CareerMap";
 import ContactTile from "./ContactTile";
 import CursorLabel from "./CursorLabel";
 import ExperienceDial from "./ExperienceDial";
+import FoodvitaFeature from "./FoodvitaFeature";
 import GithubTile from "./GithubTile";
 import IntroTile from "./IntroTile";
 import ProjectTile from "./ProjectTile";
@@ -17,10 +18,12 @@ import StackPit from "./StackPit";
 
 export default function Bento({
   stats,
+  foodvitaPRs,
   calendar,
   prs,
 }: {
   stats: { value: string; label: string }[];
+  foodvitaPRs: string;
   calendar: Calendar | null;
   prs: PullRequest[];
 }) {
@@ -35,14 +38,14 @@ export default function Bento({
         <IntroTile stats={stats} />
         <CareerMap />
 
-        <ExperienceDial />
-        <ProjectTile p={foodvita} big onOpen={() => setOpen(foodvita)} className="col-span-12 lg:col-span-5" />
+        <FoodvitaFeature p={foodvita} prs={foodvitaPRs} onOpen={() => setOpen(foodvita)} />
 
-        <div id="work" className="col-span-12 -mb-3 scroll-mt-24 sm:-mb-4" />
-        {rest.map((p) => (
-          <ProjectTile key={p.id} p={p} onOpen={() => setOpen(p)} className="col-span-12 md:col-span-6 lg:col-span-4" />
-        ))}
+        <ExperienceDial />
         <BugHunt />
+
+        {rest.map((p) => (
+          <ProjectTile key={p.id} p={p} onOpen={() => setOpen(p)} className="col-span-12 md:col-span-6" />
+        ))}
 
         <StackPit />
         <GithubTile calendar={calendar} prs={prs} />

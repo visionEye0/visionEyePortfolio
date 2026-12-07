@@ -14,7 +14,7 @@ export default function GithubTile({ calendar, prs }: { calendar: Calendar | nul
   const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
   return (
-    <Tile className="col-span-12 flex flex-col lg:col-span-4" label="GitHub · live" index="07">
+    <Tile className="col-span-12 flex flex-col lg:col-span-4" label="GitHub · live" index="06">
       {calendar ? (
         <>
           <p className="font-display text-5xl font-semibold tracking-tight">{calendar.total.toLocaleString("en-US")}</p>

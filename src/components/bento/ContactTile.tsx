@@ -19,7 +19,7 @@ export default function ContactTile() {
   };
 
   return (
-    <Tile id="contact" className="col-span-12" label="Contact" index="08" accent>
+    <Tile id="contact" className="col-span-12" label="Contact" index="07" accent>
       <div className="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <h2 className="font-display text-5xl leading-[0.95] font-bold tracking-[-0.04em] sm:text-7xl">
