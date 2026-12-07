@@ -39,7 +39,15 @@ function ModeSwitch({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => voi
   );
 }
 
-export default function Portfolio({ explore, tldr }: { explore: React.ReactNode; tldr: React.ReactNode }) {
+export default function Portfolio({
+  explore,
+  tldr,
+  nav = NAV,
+}: {
+  explore: React.ReactNode;
+  tldr: React.ReactNode;
+  nav?: { label: string; href: string }[];
+}) {
   const [mode, setMode] = useState<Mode>("explore");
   const [scrolled, setScrolled] = useState(false);
 
@@ -79,7 +87,7 @@ export default function Portfolio({ explore, tldr }: { explore: React.ReactNode;
 
           <nav className="flex items-center gap-1">
             {mode === "explore" &&
-              NAV.map((l) => (
+              nav.map((l) => (
                 <a key={l.href} href={l.href} className="hidden rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-ink xl:block">
                   {l.label}
                 </a>

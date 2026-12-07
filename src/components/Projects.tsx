@@ -16,7 +16,7 @@ function Arrow({ className = "" }: { className?: string }) {
 }
 
 /** Card that tilts toward the pointer, with a soft glare following it. */
-function TiltCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+export function TiltCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
   const rx = useSpring(useTransform(my, [0, 1], [5, -5]), { stiffness: 200, damping: 20 });
@@ -44,7 +44,7 @@ function TiltCard({ children, className = "" }: { children: React.ReactNode; cla
   );
 }
 
-function Shot({ p, sizes }: { p: Project; sizes: string }) {
+export function Shot({ p, sizes }: { p: Project; sizes: string }) {
   return (
     <div className="grid-paper relative overflow-hidden rounded-2xl border border-line p-4 sm:p-6">
       <div className="absolute -right-10 -bottom-16 h-48 w-48 rounded-full opacity-30 blur-3xl" style={{ background: p.accent }} />
@@ -107,7 +107,7 @@ function ProjectCard({ p, featured, onOpen }: { p: Project; featured?: boolean; 
   );
 }
 
-function Details({ p, onClose }: { p: Project; onClose: () => void }) {
+export function Details({ p, onClose }: { p: Project; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
