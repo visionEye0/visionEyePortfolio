@@ -1,7 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+const FINE = "(pointer: fine)";
+const subscribe = (notify: () => void) => {
+  const mq = window.matchMedia(FINE);
+  mq.addEventListener("change", notify);
+  return () => mq.removeEventListener("change", notify);
+};
 
 /**
  * A small label that trails the pointer and says what a tile does ("Drag",
@@ -13,12 +20,10 @@ export default function CursorLabel() {
   const sx = useSpring(x, { stiffness: 500, damping: 40, mass: 0.4 });
   const sy = useSpring(y, { stiffness: 500, damping: 40, mass: 0.4 });
   const [label, setLabel] = useState<string | null>(null);
-  const [enabled, setEnabled] = useState(false);
+  const enabled = useSyncExternalStore(subscribe, () => window.matchMedia(FINE).matches, () => false);
 
   useEffect(() => {
-    const fine = window.matchMedia("(pointer: fine)");
-    setEnabled(fine.matches);
-    if (!fine.matches) return;
+    if (!enabled) return;
     const onMove = (e: PointerEvent) => {
       x.set(e.clientX + 18);
       y.set(e.clientY + 18);
@@ -27,7 +32,7 @@ export default function CursorLabel() {
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, [x, y]);
+  }, [enabled, x, y]);
 
   if (!enabled) return null;
   return (

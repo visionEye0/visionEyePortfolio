@@ -9,7 +9,7 @@
     "prebuild": "node scripts/sync-lottie-wasm.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@lottiefiles/dotlottie-react": "^0.22.3",
@@ -26,6 +26,8 @@
     "@types/node": "22.19.17",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.3.4",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3"
   }

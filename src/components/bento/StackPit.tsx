@@ -57,12 +57,13 @@ export default function StackPit() {
       paint();
 
       /* ── dragging ── */
-      let grab: { c: MatterJS.Constraint; i: number; start: { x: number; y: number; t: number }; moved: boolean } | null = null;
+      let grab: { c: MatterJS.Constraint; id: number; i: number; start: { x: number; y: number; t: number }; moved: boolean } | null = null;
       const local = (e: PointerEvent) => {
         const r = el.getBoundingClientRect();
         return { x: e.clientX - r.left, y: e.clientY - r.top };
       };
       const onDown = (e: PointerEvent) => {
+        if (grab) return; // one tile at a time; a second finger is ignored
         const target = (e.target as HTMLElement).closest<HTMLElement>("[data-i]");
         if (!target) return;
         const i = Number(target.dataset.i);
@@ -78,16 +79,16 @@ export default function StackPit() {
           length: 0,
         });
         Composite.add(engine.world, c);
-        grab = { c, i, start: { ...p, t: performance.now() }, moved: false };
+        grab = { c, id: e.pointerId, i, start: { ...p, t: performance.now() }, moved: false };
       };
       const onMove = (e: PointerEvent) => {
-        if (!grab) return;
+        if (!grab || e.pointerId !== grab.id) return;
         const p = local(e);
         grab.c.pointA = p;
         if (Math.hypot(p.x - grab.start.x, p.y - grab.start.y) > 6) grab.moved = true;
       };
-      const onUp = () => {
-        if (!grab) return;
+      const onUp = (e: PointerEvent) => {
+        if (!grab || e.pointerId !== grab.id) return;
         Composite.remove(engine.world, grab.c);
         if (!grab.moved && performance.now() - grab.start.t < 400) setSelected(IDS[grab.i]);
         grab = null;
@@ -114,12 +115,17 @@ export default function StackPit() {
       io.observe(el);
 
       const ro = new ResizeObserver(() => {
+        // hidden (e.g. while TL;DR is showing) reads as 0×0: keep the last real size
+        if (!el.clientWidth || !el.clientHeight) return;
         W = el.clientWidth;
         H = el.clientHeight;
         Body.setPosition(ground, { x: W / 2, y: H + 30 });
         Body.setPosition(right, { x: W + 30, y: H / 2 - H });
         Body.setPosition(left, { x: -30, y: H / 2 - H });
-        for (const b of bodies) if (b.position.x > W - size / 2) Body.setPosition(b, { x: W - size, y: b.position.y });
+        for (const b of bodies) {
+          const x = Math.min(Math.max(b.position.x, size), W - size);
+          if (x !== b.position.x) Body.setPosition(b, { x, y: b.position.y });
+        }
       });
       ro.observe(el);
 
@@ -248,7 +254,12 @@ export default function StackPit() {
               tabIndex={0}
               aria-label={TECH[id].name}
               title={TECH[id].name}
-              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSelected(id)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelected(id);
+                }
+              }}
               className={`absolute top-0 left-0 flex cursor-grab touch-none items-center justify-center rounded-[12px] border bg-card shadow-[0_2px_0_rgba(0,0,0,0.06),0_8px_16px_-10px_rgba(0,0,0,0.3)] transition-opacity duration-300 select-none active:cursor-grabbing ${
                 selected === id ? "border-ink ring-2 ring-signal" : "border-line"
               } ${dim ? "opacity-25" : "opacity-100"}`}

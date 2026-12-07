@@ -21,11 +21,14 @@ export default function Bento({
   foodvitaPRs,
   calendar,
   prs,
+  year,
 }: {
   stats: { value: string; label: string }[];
   foodvitaPRs: string;
   calendar: Calendar | null;
   prs: PullRequest[];
+  /** from the server, so cached HTML and hydration agree on it */
+  year: number;
 }) {
   const [open, setOpen] = useState<Project | null>(null);
   const close = useCallback(() => setOpen(null), []);
@@ -54,7 +57,7 @@ export default function Bento({
       </div>
 
       <footer className="mx-auto mt-8 flex max-w-6xl flex-col justify-between gap-2 px-2 font-mono text-xs text-muted sm:flex-row">
-        <p>© {new Date().getFullYear()} Pranav Krishna · Calicut, Kerala</p>
+        <p>© {year} Pranav Krishna · Calicut, Kerala</p>
         <a href="#top" className="hover:text-ink">
           Back to top ↑
         </a>

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/content";
 import { BrowserFrame } from "../ProjectParts";
 import { TechTile } from "../TechIcon";
@@ -27,30 +27,23 @@ const LINES: Record<Mood, string> = {
 const NAP_AFTER_MS = 15_000;
 
 export default function FoodvitaFeature({ p, prs, onOpen }: { p: Project; prs: string; onOpen: () => void }) {
-  const [mood, setMood] = useState<Mood>("idle");
-  const [line, setLine] = useState(LINES.idle);
+  // `revert`: ms until he goes back to idle (0 = stay); a new object restarts the timers
+  const [state, setState] = useState<{ mood: Mood; line: string; revert: number }>({ mood: "idle", line: LINES.idle, revert: 0 });
+  const { mood, line } = state;
   const [eaten, setEaten] = useState<Record<string, number>>({});
   const [hovering, setHovering] = useState(false);
   const hamster = useRef<HTMLDivElement>(null);
-  const back = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const nap = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const set = (m: Mood, text = LINES[m], revert = 0) => setState({ mood: m, line: text, revert });
 
-  const set = useCallback((m: Mood, text = LINES[m], revert = 0) => {
-    clearTimeout(back.current);
-    clearTimeout(nap.current);
-    setMood(m);
-    setLine(text);
-    if (revert) back.current = setTimeout(() => set("idle"), revert);
-    else if (m === "idle") nap.current = setTimeout(() => set("sleeping"), NAP_AFTER_MS);
-  }, []);
-
+  // a passing mood wears off; left idle long enough, he dozes off
   useEffect(() => {
-    nap.current = setTimeout(() => set("sleeping"), NAP_AFTER_MS);
-    return () => {
-      clearTimeout(back.current);
-      clearTimeout(nap.current);
-    };
-  }, [set]);
+    const t = state.revert
+      ? setTimeout(() => setState({ mood: "idle", line: LINES.idle, revert: 0 }), state.revert)
+      : state.mood === "idle"
+        ? setTimeout(() => setState({ mood: "sleeping", line: LINES.sleeping, revert: 0 }), NAP_AFTER_MS)
+        : undefined;
+    return () => clearTimeout(t);
+  }, [state]);
 
   const feed = (s: Snack) => {
     set("excited", `Yum! ${s.name} logged: ${s.kcal} kcal.`, 3800);

@@ -63,17 +63,27 @@ export default function Bonbon({ mood, className = "" }: { mood: Mood; className
     return () => io.disconnect();
   }, []);
 
-  // start the state machine in the current mood once the file has loaded
+  // Every path that could start him moving goes through here: he plays only while on
+  // screen, and under reduced motion he holds the first frame of his current state.
+  const visible = useRef(false);
+  const apply = useCallback(() => {
+    if (!player) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      player.pause();
+      player.setFrame(player.segment?.[0] ?? 0);
+    } else if (visible.current) player.play();
+    else player.pause();
+  }, [player]);
+
+  // start the state machine in the current mood once the file has loaded; if the
+  // machine won't start, fall back to the mood's marker
   useEffect(() => {
     if (!player) return;
     const start = () => {
       const ok =
         player.isStateMachineRunning ||
         (player.stateMachineLoad(STATE_MACHINE) && player.stateMachineSetStringInput("mood", moodRef.current) && player.stateMachineStart());
-      if (!ok) {
-        player.setMarker(moodRef.current);
-        player.play();
-      }
+      if (!ok) player.setMarker(moodRef.current);
       setReady(true);
     };
     if (player.isLoaded) start();
@@ -86,33 +96,24 @@ export default function Bonbon({ mood, className = "" }: { mood: Mood; className
     if (player.isStateMachineRunning) player.stateMachineSetStringInput("mood", mood);
     else {
       player.setMarker(mood);
-      player.play();
+      apply();
     }
-  }, [player, ready, mood]);
+  }, [player, ready, mood, apply]);
 
-  // play only while on screen; reduced motion holds the first frame of each state
   useEffect(() => {
     if (!player || !ready) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let visible = false;
-    const apply = () => {
-      if (reduce) {
-        player.pause();
-        player.setFrame(player.segment?.[0] ?? 0);
-      } else if (visible) player.play();
-      else player.pause();
-    };
     const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+      visible.current = e.isIntersecting;
       apply();
     });
     if (box.current) io.observe(box.current);
+    // entering a state starts it playing, whatever the rules above say
     player.addEventListener("stateMachineStateEntered", apply);
     return () => {
       io.disconnect();
       player.removeEventListener("stateMachineStateEntered", apply);
     };
-  }, [player, ready]);
+  }, [player, ready, apply]);
 
   return (
     <div ref={box} className={`relative select-none ${className}`} data-mood={mood}>

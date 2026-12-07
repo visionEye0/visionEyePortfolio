@@ -1,17 +1,17 @@
 const HOUR = 3600;
 const FOODVITA_REPO = "nefro313/Foodvita";
 
+/** GitHub request; the token is optional, since public search works anonymously (at a lower rate limit). */
 async function gh<T>(
   url: string,
   token: string | undefined,
   revalidate: number,
   init?: RequestInit,
 ): Promise<T | null> {
-  if (!token) return null;
   try {
     const res = await fetch(url, {
       ...init,
-      headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token}`, ...init?.headers },
+      headers: { Accept: "application/vnd.github+json", ...(token && { Authorization: `Bearer ${token}` }), ...init?.headers },
       next: { revalidate },
     });
     return res.ok ? ((await res.json()) as T) : null;
@@ -49,6 +49,7 @@ type CalendarResponse = {
 
 /** Last 12 months of contributions, or null when unavailable. */
 export async function getCalendar(user: string): Promise<Calendar | null> {
+  if (!process.env.GITHUB_TOKEN) return null; // GraphQL needs a token
   const data = await gh<CalendarResponse>("https://api.github.com/graphql", process.env.GITHUB_TOKEN, HOUR, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -107,16 +108,20 @@ function toPR(item: SearchItem): PullRequest {
 
 const search = (q: string, token: string | undefined, perPage: number) =>
   gh<SearchResponse>(
-    `https://api.github.com/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=${perPage}`,
+    `https://api.github.com/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=${perPage}`,
     token,
     HOUR,
   );
 
 /** Latest PRs to other people's repos and to FoodVita, newest first. */
 export async function getRecentPRs(user: string, limit = 6): Promise<PullRequest[]> {
+  // a PR merged today may have been opened long ago, so take a wider, recently-updated
+  // pool and sort it by merge date before cutting it down
+  const pool = Math.max(limit, 30);
+  const privateToken = process.env.GITHUB_TOKEN_CLASSIC;
   const [publicPRs, foodvitaPRs] = await Promise.all([
-    search(`author:${user} type:pr -user:${user}`, process.env.GITHUB_TOKEN, limit),
-    search(`author:${user} type:pr repo:${FOODVITA_REPO}`, process.env.GITHUB_TOKEN_CLASSIC, limit),
+    search(`author:${user} type:pr -user:${user}`, process.env.GITHUB_TOKEN, pool),
+    privateToken ? search(`author:${user} type:pr repo:${FOODVITA_REPO}`, privateToken, pool) : null,
   ]);
   const byId = new Map<number, SearchItem>();
   for (const item of [...(publicPRs?.items ?? []), ...(foodvitaPRs?.items ?? [])]) byId.set(item.id, item);
@@ -128,6 +133,7 @@ export async function getRecentPRs(user: string, limit = 6): Promise<PullRequest
 
 /** Merged PRs by the user in the (private) FoodVita repo, or null when unavailable. */
 export async function getFoodvitaMergedPRs(user: string): Promise<number | null> {
+  if (!process.env.GITHUB_TOKEN_CLASSIC) return null; // private repo
   const data = await search(`author:${user} type:pr repo:${FOODVITA_REPO} is:merged`, process.env.GITHUB_TOKEN_CLASSIC, 1);
   return data?.total_count ?? null;
 }

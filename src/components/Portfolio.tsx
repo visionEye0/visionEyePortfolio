@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { profile } from "@/lib/content";
 
-type Mode = "explore" | "tldr";
+export type Mode = "explore" | "tldr";
 
 function ModeSwitch({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void }) {
   const options: { id: Mode; label: string; hint: string }[] = [
@@ -36,17 +36,17 @@ export default function Portfolio({
   explore,
   tldr,
   nav,
+  initialMode,
 }: {
   explore: React.ReactNode;
   tldr: React.ReactNode;
+  initialMode: Mode;
   nav: { label: string; href: string }[];
 }) {
-  const [mode, setMode] = useState<Mode>("explore");
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const fromUrl = new URLSearchParams(window.location.search).get("view");
-    if (fromUrl === "tldr") setMode("tldr");
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
