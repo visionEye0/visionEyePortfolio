@@ -88,10 +88,9 @@ export const stops: Stop[] = [
     role: "Full-Stack Developer",
     city: "Calicut, Kerala",
     start: "Nov 2025",
-    end: "Present",
-    year: "Now",
+    end: "Nov 2026",
+    year: "2025–26",
     color: "#F2600C",
-    current: true,
     summary: "Modernising a delivery platform and the team's engineering workflow.",
     highlights: [
       "Split a monolithic Django delivery service into React and FastAPI microservices",
