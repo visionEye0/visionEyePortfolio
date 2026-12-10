@@ -95,7 +95,7 @@ export const stops: Stop[] = [
     highlights: [
       "Split a monolithic Django delivery service into React and FastAPI microservices",
       "Built a real-time order analytics and vendor heatmap system with FastAPI and MapLibre GL",
-      "Moved mapping from Google and Ola Maps to OpenStreetMap, removing licensing fees",
+      "Moved mapping from Google and Ola Maps to OpenStreetMap, cutting licensing fees by 60%",
       "Set up AI workflows for TDD, code review and PR generation",
     ],
     tech: ["fastapi", "react", "django", "python", "maplibre", "osm"],
