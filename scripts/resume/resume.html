@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Pranav Krishna — Full-Stack Engineer (Immediate Joiner)</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=block" rel="stylesheet">
+<style>
+  /* Static Source Sans 3 files (SIL OFL, see fonts/LICENSE.md), served locally so Chrome embeds
+     them as TrueType. The Google Fonts variable font prints as Type 3, which some ATS parsers mangle. */
+  @font-face { font-family: "Source Sans 3"; font-weight: 400; src: url("fonts/SourceSans3-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "Source Sans 3"; font-weight: 600; src: url("fonts/SourceSans3-Semibold.ttf") format("truetype"); }
+  @font-face { font-family: "Source Sans 3"; font-weight: 700; src: url("fonts/SourceSans3-Bold.ttf") format("truetype"); }
+  @font-face { font-family: "Source Sans 3"; font-weight: 800; src: url("fonts/SourceSans3-Black.ttf") format("truetype"); }
+</style>
 <style>
   :root { --ink: #111827; --muted: #4b5563; --rule: #d1d5db; --accent: #e8590c; --soft: #fff4ec; }
   @page { size: A4; margin: 0; }
@@ -11,7 +18,7 @@
   html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { font-family: "Source Sans 3", Calibri, Arial, sans-serif; color: var(--ink); font-size: 9.7pt; line-height: 1.33; }
   a { color: inherit; text-decoration: none; }
-  .page { width: 210mm; height: 297mm; padding: 8mm 12mm 7mm; overflow: hidden; }
+  .page { width: 210mm; padding: 8mm 12mm 7mm; }
 
   /* header */
   header { display: flex; justify-content: space-between; align-items: flex-start; gap: 6mm; }
@@ -87,9 +94,8 @@
       </p>
 
   <p class="summary">
-    Full-stack engineer with <b>4+ years of hands-on Node.js and Python</b>, shipping web, mobile and AI products for startups and US clients,
-    from database schema to deployed UI. Former <b>penetration tester</b>, promoted after finding a critical vulnerability in a flagship product.
-    <b>Available to join immediately.</b>
+    Full-stack engineer with <b>4+ years of hands-on Node.js and Python</b>, shipping web, mobile and AI products for startups and
+    US clients, from database schema to deployed UI. Former <b>penetration tester</b>. <b>Available to join immediately.</b>
   </p>
 
   <h2>Key Achievements</h2>
@@ -152,7 +158,7 @@
     <ul><li><b>10+ Indian languages</b>: Gemini + RAG (LangChain, LlamaIndex, Milvus), prompt engineering, fine-tuning; React Native, Flask.</li></ul>
   </div>
   <div class="job proj">
-    <div class="job-head"><span class="role">Delulu-Dex · Decentralized Exchange</span><a class="link" href="https://github.com/visionEye0/Delulu-Dex">github.com/visionEye0/Delulu-Dex</a></div>
+    <div class="job-head"><span class="role">Delulu-Dex · Decentralized Exchange</span><span class="link"><a href="https://delulu-dex.vercel.app/">delulu-dex.vercel.app</a> · <a href="https://github.com/visionEye0/Delulu-Dex">GitHub</a></span></div>
     <ul><li><b>Built a DEX from scratch</b> in Solidity/OpenZeppelin: constant-product (x·y=k) AMM with a React front end.</li></ul>
   </div>
 
