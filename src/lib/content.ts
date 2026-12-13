@@ -5,6 +5,7 @@ export const profile = {
   role: "Full-Stack Engineer",
   location: "Calicut, Kerala",
   email: "pranavsayshii@gmail.com",
+  phone: "+91 92076 42465",
   github: "https://github.com/visionEye0",
   githubUser: "visionEye0",
   linkedin: "https://linkedin.com/in/happy-coder",
