@@ -57,7 +57,7 @@ export default function Bento({
       </div>
 
       <footer className="mx-auto mt-8 flex max-w-6xl flex-col justify-between gap-2 px-2 font-mono text-xs text-muted sm:flex-row">
-        <p>© {year} Pranav Krishna · Calicut, Kerala</p>
+        <p>© {year} Pranav Krishna · Wayanad, Kerala</p>
         <a href="#top" className="hover:text-ink">
           Back to top ↑
         </a>

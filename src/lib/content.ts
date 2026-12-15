@@ -3,7 +3,7 @@ import type { TechId } from "./tech";
 export const profile = {
   name: "Pranav Krishna",
   role: "Full-Stack Engineer",
-  location: "Calicut, Kerala",
+  location: "Wayanad, Kerala",
   email: "pranavsayshii@gmail.com",
   github: "https://github.com/visionEye0",
   githubUser: "visionEye0",

@@ -22,7 +22,7 @@ function arc(a: readonly [number, number], b: readonly [number, number]) {
   return `Q ${mx - dy * bend} ${my + dx * bend} ${b[0]} ${b[1]}`;
 }
 
-function useCalicutTime() {
+function useLocalTime() {
   const [t, setT] = useState<string | null>(null);
   useEffect(() => {
     const fmt = () =>
@@ -38,7 +38,7 @@ export default function CareerMap() {
   const pts = stops.map((s) => ({ s, p: POS[s.id] }));
   const d = pts.reduce((acc, { p }, i) => (i === 0 ? `M ${p[0]} ${p[1]}` : `${acc} ${arc(pts[i - 1].p, p)}`), "");
   const [active, setActive] = useState(stops.length - 1);
-  const time = useCalicutTime();
+  const time = useLocalTime();
   const s = stops[active];
 
   return (
@@ -97,7 +97,7 @@ export default function CareerMap() {
 
         {time && (
           <p className="absolute top-3 left-3 rounded-full border border-line bg-card/90 px-2.5 py-1 font-mono text-[10px] text-muted backdrop-blur">
-            Calicut · {time} IST
+            Wayanad · {time} IST
           </p>
         )}
       </div>
