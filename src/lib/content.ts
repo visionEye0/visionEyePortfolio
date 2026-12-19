@@ -100,6 +100,21 @@ export const stops: Stop[] = [
     ],
     tech: ["fastapi", "react", "django", "python", "maplibre", "osm"],
   },
+  {
+    id: "actionlabs",
+    company: "ActionLabs",
+    kind: "Software",
+    role: "Senior Software Engineer",
+    city: "Wayanad, Kerala",
+    start: "Dec 2026",
+    end: "Present",
+    year: "2026",
+    color: "#7C3AED",
+    current: true,
+    summary: "Just joined as a Senior Software Engineer. Hands-on work begins on 19 December.",
+    highlights: ["Joined on 17 December 2026 as a Senior Software Engineer"],
+    tech: [],
+  },
 ];
 
 export type Project = {
