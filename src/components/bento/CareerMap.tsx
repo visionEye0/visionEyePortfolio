@@ -11,6 +11,7 @@ const POS: Record<string, readonly [number, number]> = {
   dckap: [190, 196],
   jardyan: [250, 62],
   potafo: [62, 214],
+  actionlabs: [136, 232],
 };
 
 function arc(a: readonly [number, number], b: readonly [number, number]) {
